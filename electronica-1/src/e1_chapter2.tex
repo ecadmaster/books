@@ -2,12 +2,142 @@
 % Las figuras y demás materiales de terceros pueden tener derechos separados y deben identificarse.
 
 \chapter{Diodos}
+
+\textbf{Introducción.} El diodo es el dispositivo semiconductor con la estructura interna más simple. Sin embargo, a pesar de su simplicidad, este dispositivo tiene múltiples aplicaciones entre las que deben citarse: la rectificación de señales, la llamada conformación de ondas y su uso en procesos de modulación y demodulación. En este capítulo se describe el funcionamiento eléctrico del diodo; posteriormente, se muestran los modelos y técnicas comúnmente usados para analizar su conducta en un circuito y, finalmente, se estudian algunas aplicaciones fundamentales.
+
 \section{Generalidades}
-???
-\subsection{Símbolo y características}
-???
-\subsection{Resistencia dinámica del diodo}
-???
+
+En esta sección se describen las principales características de los diodos.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Estructura]
+	{
+		\includegraphics[width=0.2\linewidth]{_fig/d_gen_estructura.png}
+		\label{fig:d_gen_estructura}
+	}
+	\subfloat[Símbolo]
+	{
+		\includegraphics[width=0.15\linewidth]{_fig/d_gen_simbolo.png}
+		\label{fig:op-amp_gen_simbolo}
+	}
+	\subfloat[Caracteristica V/I teórica]
+	{
+		\includegraphics[width=0.6\linewidth]{_fig/d_gen_graph-vi.png}
+		\label{fig:d_gen_graph-vi}
+	}
+	\caption{Diodo}
+	\label{fig:d_gen}
+\end{figure}
+
+\subsection{Símbolo y características V/I}
+
+Un diodo se forma al unir dos capas de material semiconductor que han sido tratadas especialmente para lograr, en una, abundancia de electrones libres (lado $N$) y, en la otra, abundancia de portadores positivos de carga (lado $P$). La estructura, símbolo del diodo y característica $V/I$ del diodo se muestran en la figura \ref{fig:d_gen}. La dirección de la flecha indica el sentido de circulación de la corriente id, esto es, desde el lado $P$ \textit{(ánodo)} hacia el lado $N$ \textit{(cátodo)}. La característica $V/I$ del dispositivo es no lineal y se muestra en la figura \ref{fig:d_gen_graph-vi}.
+
+Teóricamente, la corriente en el diodo puede ser expresada mediante:
+
+\begin{equation}\label{eqn:diode}
+	id = Is \left( e^{vd/nVt} - 1 \right) ; \quad Vt = \frac{KT}{q}
+\end{equation}
+
+En esta ecuación, mostrada gráficamente en la figura \ref{fig:op-amp_gen_simbolo}, $Is$ es una constante llamada corriente de saturación que depende del proceso de fabricación y que varía entre $10^{-15}$ y $10^{-8}\text{ ampere}$; $n$ es una constante que depende del material (Silicio o Germanio) y la estructura del diodo y que varía entre $1$ y $2$; $k$ es la constante de Boltzmann ($1.38*10^{-23}\text{ Joule/Coulomb}$), $q$ es la carga del electrón ($1.6*10^{-19}\text{ Coulomb}$) y $T$ es la temperatura absoluta ($^\circ \text{K}$). A temperatura ambiente ($T = 300^\circ \text{K}$), $Vt$ es aproximadamente $25.9\text{ mV}$.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_graph-vi.png}
+	\caption{Característica V/I de un diodo real}
+	\label{fig:d_graph-vi}
+\end{figure}
+
+En el primer cuadrante, el comportamiento de un diodo real es similar al descrito por la ecuación \ref{eqn:diode} y la corriente id aumenta apreciablemente con la tensión vd (polarización directa). Este efecto es más marcado a partir de la llamada tensión umbral $V_F$ del diodo que tiene un valor de, aproximadamente, $0.7\text{ volt}$. Si la tensión aplicada a un diodo es igual o superior a la tensión umbral se dice que el diodo está en estado de conducción. En cambio, en el tercer cuadrante (polarización inversa), la corriente es, por lo general, mayor que la que podría esperarse si se verificara la relación teórica. A pesar de esto, esta corriente tiene una magnitud muy pequeña y puede ser, generalmente, ignorada. Sin embargo, si la tensión inversa aplicada excede un cierto valor, llamado tensión de ruptura inversa, $V_{BR}$, la corriente aumenta rápidamente y la potencia que disipa el dispositivo puede superar los límites aceptables y dañarlo.
+
+Si la tensión inversa aplicada al diodo es menor que la tensión de ruptura, se dice que el diodo está en estado de corte.
+
+\textbf{Ejemplo.} Un diodo cuyo comportamiento eléctrico se ajusta a la ecuación \ref{eqn:diode}, tiene $Is = 10^{-15}$. Si $T = 300^\circ \text{K}$, hallar, suponiendo que $n = 1$, la caída de tensión en el diodo cuando éste conduce a) $100\ \mu\text{A}$, b) $1\text{ mA}$, c) $10\text{ mA}$ y d) $100\text{ mA}$.
+
+\begin{equation}
+	i_d = I_s \left( e^{v_d/nV_t} - 1 \right) \approx I_s \ e^{v_d/nV_t} \quad \text{cuando } i_d \gg I_s
+\end{equation}
+
+De aquí podemos despejar $v_d$:
+
+\begin{equation}
+	v_d = n * V_t * \ln \left( \frac{i_d}{I_s} \right)
+\end{equation}
+
+Calculando vd, para $\text{Vt}=25.9\text{ mV}$ y $\text{n}=1$, se obtiene:
+
+\begin{center}
+	\begin{tabular}{cc}
+		$\text{id(mA)}$ & $\text{Vd(volt)}$ \\
+		1 & 0.716 \\
+		10 & 0.775 \\
+		100 & 0.835 \\
+	\end{tabular}
+\end{center}
+
+En la tabla anterior se observa que, en el rango de corrientes mostrado, que corresponde al rango en que se ubica una fracción importante de las aplicaciones de los diodos, la caída de tensión en el dispositivo es ligeramente mayor que $0.7\text{ volt}$. Además, se observa que para variar la corriente en 1 década (10 veces), en un diodo que tenga $\text{n}=1$, es necesario variar la tensión $\text{Vd}$ en $60\text{ mV}$.
+
+En diodos reales, los valores de $I_s$ y $n$ pueden ser estimados a partir de la ecuación del diodo y de la curva característica del diodo. El valor de $n$ puede ser encontrado determinando la variación de tensión, $V_1 - V_2$, necesaria para aumentar la corriente en una década. La determinación debe hacerse en la zona recta de la representación vd (escala lineal), $i_d$ (escala logarítmica), incluída frecuentemente en las hojas de datos de los diodos. A una temperatura de $300^\circ \text{K}$, el valor de $n$ está dado por:
+
+\begin{equation}
+	\text{n} = \frac{\text{V}_1 - \text{V}_2}{0.0259 \ln(10)}
+\end{equation}
+
+\noindent En esta ecuación, $\text{V}_1$ representa la caída de tensión en el diodo para la corriente más alta de la década considerada.
+
+\noindent Una vez conocido $\text{n}$, el valor de $\text{Is}$ puede calcularse a partir de un punto de la característica del diodo ($\text{vd}_x, \text{id}_x$), ubicado en la zona recta de la característica y usando la relación:
+
+\begin{equation}
+	\text{Is} = \frac{\text{id}_x}{e^{\text{vd}_x / \text{nVt}}}
+\end{equation}
+
+\textbf{Ejemplo.} Un diodo de silicio 1N4002 tiene a temperatura ambiente una caída típica de $V_2 = 0.7\text{ volt}$ para $i_d = 10\text{ mA}$ y de $V_1 = 0.8\text{ volt}$ para $i_d = 100\text{ mA}$. Esto es, para variar la corriente en una década es necesario variar la tensión en $V_1 - V_2 = 0.1\text{ volt}$. El valor de $n$ será:
+
+% --- PÁGINA 46 ---
+\begin{equation*}
+	\text{n} = \frac{\text{V}_1 - \text{V}_2}{0.0259 \ln(10)} = \frac{0.8 - 0.7}{0.0259 \ln(10)} = 1.68
+\end{equation*}
+
+Con este valor de $n$ y empleando $vd_x = 0.8$, $id_x = 100\text{mA}$ podemos hallar:
+
+\begin{equation*}
+	I_s = \frac{id_x}{e^{vd_x / nV_t}} = \frac{0.1}{e^{0.8 / 1.68 * 0.0259}} = 1.036 * 10^{-9}\text{ A}
+\end{equation*}
+
+\subsection{Resistencia dinámica del diodo, $r_d$}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_r-dinamica.png}
+	\caption{Resistencia dinámica del diodo}
+	\label{fig:d_r-dinamica}
+\end{figure}
+
+Se define resistencia dinámica del diodo al recíproco de la pendiente de la característica V/I en un punto específico. Esto es:
+
+\begin{equation*}
+	\frac{d(\text{id})}{d\,\text{vd}} = \frac{1}{\text{rd}} = \frac{d\text{Is} \left( e^{\text{vd}/\text{nVt}} - 1 \right)}{d\,\text{vd}} = \frac{1}{\text{nVt}} \text{Is} \left( e^{\text{vd}/\text{nVt}} - 1 \right)
+\end{equation*}
+
+\begin{equation}
+	\text{rd} = \frac{\text{n Vt}}{\text{id}}
+\end{equation}
+
+La resistencia dinámica permite linealizar la característica del diodo en torno de un punto. Permite predecir el comportamiento del diodo cuando la excitacion consiste en una componente $AC$ de pequeña magnitud superpuesta a una componente $DC$.
+
+\textbf{Ejemplo.} En un diodo con $I_s = 10^{-15}$ y $n = 1$, la resistencia dinámica tomará los siguientes valores a temperatura ambiente:
+
+\begin{center}
+	\begin{tabular}{cc}
+		$\text{id(mA)}$ & $\text{rd(ohm)}$ \\
+		0.1 & 259 \\
+		1 & 25.9 \\
+		10 & 2.59 \\
+		100 & 0.259 \\
+	\end{tabular}
+\end{center}
+
 \subsection{Circuito básico}
 ???
 \subsection{Método gráfico}
