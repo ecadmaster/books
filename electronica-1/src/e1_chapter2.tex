@@ -1,4 +1,4 @@
-% Licencia y derechos: consulte ../../LICENSE-CC-BY-4.0.
+\textit{}% Licencia y derechos: consulte ../../LICENSE-CC-BY-4.0.
 % Las figuras y demás materiales de terceros pueden tener derechos separados y deben identificarse.
 
 \chapter{Diodos}
@@ -138,10 +138,63 @@ La resistencia dinámica permite linealizar la característica del diodo en torn
 	\end{tabular}
 \end{center}
 
+Algunos efectos, no incluídos en la ecuación del diodo, hacen aumentar la resistencia efectiva en un diodo real. Este efecto es más importante a niveles elevados de corriente.
+
 \subsection{Circuito básico}
-???
+
+Si se dispone de la característica V/I del diodo y esta característica se puede expresar mediante la ecuación exponencial antes descrita, los valores de id y vd pueden ser encontrados en un circuito usando diferentes procedimientos. Para ilustrar estos procedimientos, consideremos el circuito básico de la figura 2.4a.
+
 \subsection{Método gráfico}
-???
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_met-graph_sch.png}
+		\label{fig:d_met-graph_sch}
+	}
+	\subfloat[Recta de carga]
+	{
+		\includegraphics[width=0.5\linewidth]{_fig/d_met-graph_recta-carga.png}
+		\label{fig:d_met-graph_recta-carga}
+	}
+	\caption{Circuito básico}
+	\label{fig:d_met-graph}
+\end{figure}
+
+En el circuito de la figura \ref{fig:d_met-graph_sch} se cumple la relación:
+
+\begin{equation}
+	V = vd + id * R
+\end{equation}
+
+Esta ecuación representa en el sistema de ejes ($vd, id$) una línea recta llamada recta de carga y que se ilustra en la figura \ref{fig:d_met-graph_recta-carga}. La intersección de esta recta de carga con la curva característica del diodo permite encontrar la corriente en el circuito, $I_d$ y la caída de tensión en el diodo, $V_d$. En la figura \ref{fig:d_met-graph_recta-carga} puede estimarse una corriente de aproximadamente $85\text{ mA}$. La caída en el diodo es de $0.8\text{ volt}$. Si la tensión $V$ varía con el tiempo es necesario efectuar la determinación de $v_d$ para diferentes valores de $V$ y luego determinar punto a punto la forma de la tensión $v_d$ y, a partir de esta información, la forma de la corriente.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Señal de entrada]
+	{
+		\includegraphics[width=0.25\linewidth]{_fig/fig-missing.png}
+		\label{fig:d_met-graph2_sch}
+	}
+	\subfloat[Recta de carga]
+	{
+		\includegraphics[width=0.25\linewidth]{_fig/fig-missing.png}
+		\label{fig:d_met-graph2_recta-carga}
+	}
+	\subfloat[Corriente id y tensión de salida]
+{
+	\includegraphics[width=0.25\linewidth]{_fig/fig-missing.png}
+	\label{fig:d_met-graph2_recta-carga}
+}
+	\caption{Método Gráfico}
+	\label{fig:d_met-graph2}
+\end{figure}
+
+\textbf{Ejemplo.} Si, en vez de $V$, se aplica una onda triangular de entrada al circuito de la figura \ref{fig:d_met-graph}, la recta de carga se estará desplazando continuamente de acuerdo al valor instantáneo de la señal de entrada. En la figura \ref{fig:d_met-graph2} se muestra la posición de la recta de carga para tres valores de dicha tensión y los valores correspondientes de corriente y tensión de salida que se obtienen al aplicar el método gráfico.
+
+En este ejemplo se ilustra la capacidad de rectificación del diodo. A partir de una onda alterna pura, este circuito ha permitido obtener una tensión de salida que tiene un valor promedio (componente contínua) diferente de cero.
+
 \subsection{Método numérico}
 ???
 \section{Modelos del diodo}
