@@ -164,7 +164,7 @@ Si se dispone de la característica V/I del diodo y esta característica se pued
 
 En el circuito de la figura \ref{fig:d_met-graph_sch} se cumple la relación:
 
-\begin{equation}
+\begin{equation}\label{eqn:diode-graph}
 	V = vd + id * R
 \end{equation}
 
@@ -183,10 +183,10 @@ Esta ecuación representa en el sistema de ejes ($vd, id$) una línea recta llam
 		\label{fig:d_met-graph2_recta-carga}
 	}
 	\subfloat[Corriente id y tensión de salida]
-{
-	\includegraphics[width=0.25\linewidth]{_fig/fig-missing.png}
-	\label{fig:d_met-graph2_recta-carga}
-}
+	{
+		\includegraphics[width=0.25\linewidth]{_fig/fig-missing.png}
+		\label{fig:d_met-graph2_recta-carga}
+	}
 	\caption{Método Gráfico}
 	\label{fig:d_met-graph2}
 \end{figure}
@@ -196,20 +196,348 @@ Esta ecuación representa en el sistema de ejes ($vd, id$) una línea recta llam
 En este ejemplo se ilustra la capacidad de rectificación del diodo. A partir de una onda alterna pura, este circuito ha permitido obtener una tensión de salida que tiene un valor promedio (componente contínua) diferente de cero.
 
 \subsection{Método numérico}
-???
+
+En el circuito de la figura \ref{fig:d_met-graph_sch}, la tensión en el diodo puede ser encontrada usando el siguiente procedimiento: al reemplazar la ecuación del diodo (Ec. \ref{eqn:diode}) en la ecuación \ref{eqn:diode-graph} se obtiene:
+
+\begin{equation*}
+	V = vd + R * Is \ (e^{vd/nVt} - 1)
+\end{equation*}
+
+o, aproximadamente:
+
+\begin{equation}
+	V = vd + R * Is \ (e^{vd/nVt})
+\end{equation}
+
+Ahora, el valor de vd puede ser calculado a partir de esta relación, empleando algún procedimiento iterativo de cálculo numérico. Por ejemplo, despejando vd (incluído en el exponencial) se tendrá:
+
+\begin{equation}\label{eqn:diode-num}
+	vd = n * Vt * \ln\left( \frac{V - vd}{R * Is} \right)
+\end{equation}
+
+con $Vt = 0.0259$, $n = 1$, $V = 5$, $Is = 10^{-15}$ y suponiendo inicialmente $vd = vd_0 = 0.7\text{ volt}$, puede hallarse:
+
+\begin{equation*}
+	vd_1 = 0.0259 * \ln\left( \frac{5 - 0.7}{500 * 10^{-15}} \right) = 0.83101
+\end{equation*}
+
+reemplazando ahora este valor en la ecuación \ref{eqn:diode-num}) se tendrá:
+
+\begin{equation*}
+	vd_2 = 0.0259 * \ln\left( \frac{20 - 0.83101}{500 * 10^{-15}} \right) = 0.83021
+\end{equation*}
+
+Si se repite el cálculo se obtiene, exceptuando decimales de menor significación, el mismo valor y la solución es, muy aproximadamente, $vd = 0.83021\text{ volt}$. Ahora puede encontrarse $id$:
+
+\begin{equation*}
+	id = \frac{20 - 0.83021}{500} = 83.4\text{ mA}
+\end{equation*}
+
+El método numérico es el método más preciso. Sin embargo, en la mayor parte de los casos, este nivel de precisión es innecesario pues, por una parte, no se conoce con suficiente exactitud los parámetros incluídos en la ecuación exponencial del diodo y, además, raramente hace falta conocer la caída en el diodo o la corriente con esa precisión.
+
 \section{Modelos del diodo}
+
+Por lo general, los procedimientos recién descritos resultan demasiado laboriosos y requieren de información no siempre disponible (curva característica y valor de Is). Un método alternativo consiste en el uso de modelos matemáticos simples que simplifican notablemente el análisis y que permiten la aplicación de teoría de circuitos.
+
 \subsection{Diodo ideal}
-???
+
+La característica $V/I$, el símbolo y el modelo o circuito equivalente de un diodo ideal se muestran en la figura \ref{fig:d_ideal}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Característica V/I de un diodo ideal]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ideal_vi.png}
+		\label{fig:d_ideal_vi}
+	}
+	\subfloat[Circuito equivalente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ideal_eq-sch.png}
+		\label{fig:d_ideal_eq-sch}
+	}
+	\caption{Método Gráfico}
+	\label{fig:d_ideal}
+\end{figure}
+
+Si circula corriente en un diodo ideal, ésta lo hace en la dirección de la flecha y no produce caída en el dispositivo que, en estas condiciones, se comporta como un cortocircuito. por el contrario, al aplicar una tensión inversa a un diodo ideal (ánodo negativo respecto de cátodo), éste no conducirá corriente. Su comportamiento puede describirse mediante las ecuaciones:
+
+\begin{equation}
+	\begin{aligned}
+		id > 0 \quad vd = 0 \\
+		vd < 0 \quad id = 0
+	\end{aligned}
+\end{equation}
+
+El uso del este modelo debe restringirse a situaciones en que la tensión aplicada al circuito y la resistencia externa sean bastante mayores que la caída en el diodo y su resistencia, respectivamente.
+
+\textbf{Ejemplo.} Hallar la tensión y la corriente en los diversos elementos del circuito de la figura \ref{fig:d_graph-vi} que se repite, por comodidad, en la figura \ref{fig:d_ejm1_sch}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm1_sch.png}
+		\label{fig:d_ejm1_sch}
+	}
+	\subfloat[Circuito equivalente usando modelo de diodo ideal]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm1_eq-ideal.png}
+		\label{fig:d_ejm1_eq-ideal}
+	}
+	\caption{Ejemplo}
+	\label{fig:d_ejm1}
+\end{figure}
+
+En este circuito, la fuente de tensión de $2\text{ volt}$ polariza directamente al diodo. Al reemplazarlo por un cortocircuito se obtiene el circuito equivalente de la figura \ref{fig:d_ejm1_eq-ideal} en el que:
+
+\begin{equation*}
+	id = \frac{20}{500} = 40\text{ mA}
+\end{equation*}
+
+Este valor es bastante próximo al encontrado por el método numérico descrito anteriormente.
+
+\textbf{Ejemplo.} En el circuito de la figura \ref{fig:d_ejm2_a}, la fuente de tensión de $5\text{ volt}$ polariza inversamente al diodo. Este se comportará como un circuito abierto. Así, $i = 0\text{ y}$ no se producirá caída de tensión en $R$ por lo que $\text{Vo} = 5\text{ volt}$.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Ejemplos de aplicación del modelo de diodo ideal]
+	{
+		\includegraphics[width=0.15\linewidth]{_fig/d_ejm2_a.png}
+		\label{fig:d_ejm2_a}
+	}
+	\subfloat[Ejemplos de aplicación del modelo de diodo ideal]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm2_b.png}
+		\label{fig:d_ejm2_b}
+	}
+	\subfloat[Circuito equivalente parcial de \ref{fig:d_ejm2_b}]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm2_c.png}
+		\label{fig:d_ejm2_c}
+	}
+	\caption{Ejemplo}
+	\label{fig:d_ejm2}
+\end{figure}
+
+
+En el circuito de la figura \ref{fig:d_ejm2_b}, los diodos $D_2$ y $D_3$ están polarizados directamente y se han reemplazado por cortocircuitos en el circuito equivalente parcial de la figura \ref{fig:d_ejm2_c}. En este último circuito, puede hallarse un valor de $+2.5\text{ volt}$ para la tensión equivalente Thevenin en el punto $X$. Esta tensión polarizará inversamente al diodo $D_1$ el que se comportará como un circuito abierto. En este circuito, $\text{Vo} = 2.5\text{ volt}$.
+
 \subsection{Diodo ideal y fuerte}
-???
+
+En situaciones en que la tensión aplicada externamente no sea muy elevada frente a la caída en el diodo y la resistencia externa sea muy grande frente a la resistencia del diodo, puede recurrirse al uso del modelo de la figura \ref{fig:d_ideal-ps}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Diodo]
+	{
+		\includegraphics[width=0.25\linewidth]{_fig/d_ideal-ps_a.png}
+		\label{fig:d_ideal-ps_a}
+	}
+	\subfloat[Modelo con diodo ideal y fuente en serie]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_ideal-ps_b.png}
+		\label{fig:d_ideal-ps_b}
+	}
+	\subfloat[Característica $V/I$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ideal-ps_c.png}
+		\label{fig:d_ideal-ps_c}
+	}
+	\caption{Diodo ideal y fuente}
+	\label{fig:d_ideal-ps}
+\end{figure}
+
+\textbf{Ejemplo.} En el circuito de la figura \ref{fig:d_ejm3_sch}, la tensión aplicada es comparable a la caída en el diodo. Para hallar el valor de la corriente, es conveniente usar el modelo de diodo ideal con fuente en serie.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm3_sch.png}
+		\label{fig:d_ejm3_sch}
+	}
+	\subfloat[Circuito equivalente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm3_eq.png}
+		\label{fig:d_ejm3_eq}
+	}
+	\caption{Ejemplo}
+	\label{fig:d_ejm3}
+\end{figure}
+
+En el circuito equivalente de la figura \ref{fig:d_ejm3_eq} se tiene:
+
+\begin{equation*}
+	id = \frac{2 - 0.7}{10\text{ K}} = 130\ \mu\text{A}
+\end{equation*}
+
+La corriente que se habría encontrado usando el modelo de diodo ideal habría sido de $200\ \mu\text{A}$. Empleando el método numérico descrito anteriormente, es posible determinar: $id = 134.7\ \mu\text{A}$. El resultado obtenido con el modelo de diodo ideal y fuente ($130\ \mu\text{A}$) es razonable pues se aproxima notablemente al obtenido con el método numérico que es el más exacto.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Diodo]
+	{
+		\includegraphics[width=0.2\linewidth]{_fig/d_ejm3_add-a.png}
+		\label{fig:d_ejm3_add-a}
+	}
+	\subfloat[modelo con diodo ideal, fuente y resistencia serie]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_ejm3_add-b.png}
+		\label{fig:d_ejm3_add-b}
+	}
+	\subfloat[Característica $V/I$]
+	{
+		\includegraphics[width=0.45\linewidth]{_fig/d_ejm3_add-c.png}
+		\label{fig:d_ejm3_add-c}
+	}
+	\caption{Ejemplo}
+	\label{fig:d_ejm3_add}
+\end{figure}
+
 \subsection{Diodo ideal, fuente $V_f$ y resistencia en serie}
-???
+
+El modelo de la figura \ref{fig:d_ejm3_add} incluye un elemento adicional ($R_F$). Al aproximar la curva exponencial mediante una línea recta, en la región de operación, el valor de $R_F$ corresponde al recíproco de la pendiente de esta línea recta. Este modelo es útil en dc y cuando la excitación varía apreciablemente (señales grandes).
+
+\subsection{Modelo con resistencia inversa}
+
+En situaciones en que la resistencia externa sea muy elevada, el efecto de la corriente inversa no puede ser ignorado. En estos casos debe emplearse el modelo de la figura 2.12. La resistencia $R_R$ puede ser encontrada aproximando la característica real del diodo en el tercer cuadrante mediante una línea recta.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Diodo]
+	{
+		\includegraphics[width=0.15\linewidth]{_fig/d_mod-r-inv_a.png}
+		\label{fig:d_mod-r-inv_a}
+	}
+	\subfloat[Modelo con resistencia inversa]
+	{
+		\includegraphics[width=0.25\linewidth]{_fig/d_mod-r-inv_b.png}
+		\label{fig:d_mod-r-inv_b}
+	}
+	\subfloat[Característica $V/I$]
+	{
+		\includegraphics[width=0.5\linewidth]{_fig/d_mod-r-inv_c.png}
+		\label{fig:d_mod-r-inv_c}
+	}
+	\caption{Modelo con resistencia inversa}
+	\label{fig:d_mod-r-inv}
+\end{figure}
+
+En la mayor parte de las aplicaciones es posible obtener resultados satisfactorios empleando los modelos más simples, esto es el modelo de diodo ideal y el modelo de diodo ideal y fuente de tensión en serie.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm5_sch.png}
+		\label{fig:d_ejm5_sch}
+	}
+	\subfloat[Circuito equivalente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm5_eq.png}
+		\label{fig:d_ejm5_eq}
+	}
+	\caption{Ejemplo de uso del modelo con resistencia inversa}
+	\label{fig:d_ejm5}
+\end{figure}
+
+\textbf{Ejemplo.} En el circuito de la figura \ref{fig:d_ejm5} la resistencia $\text{R}_L$ es comparable a la resistencia inversa del diodo ($\text{R}_R$). Si la tensión $\text{Vs}$ es mayor que $\text{V}_F$, el diodo $\text{D}_1$ conducirá y el diodo $\text{D}_2$ estará en estado de corte. En cambio, si $0 < \text{Vs} < \text{V}_F$, ambos diodos estarán en estado de corte. Finalmente, sólo el diodo $\text{D}_2$ conducirá si $\text{Vs} < 0$.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[$V_s > V_F$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm5_eq1.png}
+		\label{fig:d_ejm5_eq1}
+	}
+	\subfloat[$V_s < 0$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm5_eq2.png}
+		\label{fig:d_ejm5_eq2}
+	}
+	\caption{Circuitos equivalentes del circuito de la figura \ref{fig:d_ejm5}}
+	\label{fig:d_ejm5_eq12}
+\end{figure}
+
+La tensión de salida Vo estará dada por:
+
+\begin{align}
+	\text{Vo} &= (\text{Vs} - \text{V}_F) * \frac{\text{R}_L}{\text{R}_L + \text{R}_F}, & \text{Vs} > \text{V}_F \tag{2.11} \\[0.8em]
+	\text{Vo} &= 0 & \text{V}_F > \text{Vs} > 0 \tag{2.12} \\[0.8em]
+	\text{Vo} &= \text{Vs} * \frac{\text{R}_L}{\text{R}_L + \text{R}_R} & \text{Vs} < 0 \tag{2.13}
+\end{align}
+
+El comportamiento de este tipo de circuitos se puede describir mediante la llamada característica de transferencia que es una representación de $V_o$ vs $V_s$. Esta característica se muestra para el circuito anterior en la figura \ref{fig:d_ejm5_transf}.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_ejm5_transf.png}
+	\caption{Característica de transferencia}
+	\label{fig:d_ejm5_transf}
+\end{figure}
+
 \subsection{Diodo Zener}
-???
+
+El diodo Zener es un diodo especialmente fabricado para operar en la zona de ruptura, ubicada en la zona de polarización inversa (tercer cuadrante). Este tipo de diodos se usa ampliamente en aplicaciones de regulación de voltaje.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Símbolo]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_zener_sym.png}
+		\label{fig:d_zener_sym}
+	}
+	\subfloat[Característica $V/I$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_zener_graph.png}
+		\label{fig:d_zener_graph}
+	}
+	\caption{Diodo Zener}
+	\label{fig:d_zener}
+\end{figure}
+
 \subsubsection{Símbolo y característica $V/I$}
-???
+
+El símbolo de un diodo Zener y su característica V/I se muestran en la figura \ref{{fig:d_zener}}. Este tipo de diodo tiene una zona de ruptura (llamada región Zener) con una caída casi constante ($V_Z$). En esta zona, la pendiente ($m = 1/rz$) tiene un valor muy elevado. El resto de su característica V/I tiene una forma similar a la de un diodo convencional.
+
+Un diodo Zener operará en la región Zener si la corriente supera un valor mínimo, ($I_{Z(\text{mín})}$) de alrededor de $1\text{ mA}$. La potencia disipada por un diodo Zener no debe exceder un valor máximo ($P_{D(\text{máx})}$), especificada por el fabricante. Así, el valor medio de la corriente iz no debe exceder $I_{Z(\text{máx})}$:
+
+\begin{equation}
+	I_{Z(\text{máx})} = \frac{P_{D(\text{máx})}}{V_Z}
+\end{equation}
+
+En la figura \ref{fig:d_zener-app} se muestra un circuito simple de aplicación en el que, por comodidad, se usan las variables $iz = -id$ y $vz = -vd$.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito básico]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_zener-app_sch.png}
+		\label{fig:d_zener-app_sch}
+	}
+	\subfloat[Recta de carga]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_zener-app_carga.png}
+		\label{fig:d_zener-app_carga}
+	}
+	\caption{Diodo Zener}
+	\label{fig:d_zener-app}
+\end{figure}
+
+En el circuito se verifica que:
+
+\begin{equation}
+	V = vz + R * iz
+\end{equation}
+
+En el sistema de ejes ($vz, iz$), esta ecuación representa una línea recta (recta de carga). La caída de tensión en el diodo y la corriente que circulará a través de este elemento, corresponderá a las coordenadas ($V_1, I_1$) del punto de intersección de la recta de carga con la curva característica del diodo. Si la tensión aplicada se
+
+reduce a $V'$, las coordenadas del nuevo punto de intersección son ahora ($V_2, I_2$). Se observa que la tensión a través del diodo Zener se mantiene prácticamente constante y muy próxima a $V_Z$ si el diodo opera en la región Zener. Esto es, un diodo Zener polarizado en la región Zener estabiliza la tensión entre sus terminales frente a cambios en la tensión de alimentación del circuito.
+
 \subsubsection{Modelo del diodo Zener}
-???
+
+Un modelo del diodo Zener se muestra en la figura 2.18. En la rama del lado izquierdo del modelo, se incluye una resistencia $rz$ en serie con una fuente de tensión $V_Z$ y un diodo ideal. Esta rama está activa cuando el diodo opera en la región Zener.
+
 \section{Aplicaciones de los diodos}
 ???
 \subsection{Circuito recortadores}
