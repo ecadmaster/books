@@ -94,7 +94,6 @@ En diodos reales, los valores de $I_s$ y $n$ pueden ser estimados a partir de la
 
 \textbf{Ejemplo.} Un diodo de silicio 1N4002 tiene a temperatura ambiente una caída típica de $V_2 = 0.7\text{ volt}$ para $i_d = 10\text{ mA}$ y de $V_1 = 0.8\text{ volt}$ para $i_d = 100\text{ mA}$. Esto es, para variar la corriente en una década es necesario variar la tensión en $V_1 - V_2 = 0.1\text{ volt}$. El valor de $n$ será:
 
-% --- PÁGINA 46 ---
 \begin{equation*}
 	\text{n} = \frac{\text{V}_1 - \text{V}_2}{0.0259 \ln(10)} = \frac{0.8 - 0.7}{0.0259 \ln(10)} = 1.68
 \end{equation*}
@@ -467,13 +466,13 @@ La tensión de salida Vo estará dada por:
 	\text{Vo} &= \text{Vs} * \frac{\text{R}_L}{\text{R}_L + \text{R}_R} & \text{Vs} < 0 \tag{2.13}
 \end{align}
 
-El comportamiento de este tipo de circuitos se puede describir mediante la llamada característica de transferencia que es una representación de $V_o$ vs $V_s$. Esta característica se muestra para el circuito anterior en la figura \ref{fig:d_ejm5_transf}.
+El comportamiento de este tipo de circuitos se puede describir mediante la llamada característica de transferencia que es una representación de $V_o$ vs $V_s$. Esta característica se muestra para el circuito anterior en la figura \ref{fig:d_ejm5_trans}.
 
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=0.8\linewidth]{_fig/d_ejm5_transf.png}
+	\includegraphics[width=0.8\linewidth]{_fig/d_ejm5_trans.png}
 	\caption{Característica de transferencia}
-	\label{fig:d_ejm5_transf}
+	\label{fig:d_ejm5_trans}
 \end{figure}
 
 \subsection{Diodo Zener}
@@ -536,52 +535,703 @@ reduce a $V'$, las coordenadas del nuevo punto de intersección son ahora ($V_2,
 
 \subsubsection{Modelo del diodo Zener}
 
-Un modelo del diodo Zener se muestra en la figura 2.18. En la rama del lado izquierdo del modelo, se incluye una resistencia $rz$ en serie con una fuente de tensión $V_Z$ y un diodo ideal. Esta rama está activa cuando el diodo opera en la región Zener.
+Un modelo del diodo Zener se muestra en la figura \ref{fig:d_zener-modelo}. En la rama del lado izquierdo del modelo, se incluye una resistencia $rz$ en serie con una fuente de tensión $V_Z$ y un diodo ideal. Esta rama está activa cuando el diodo opera en la región Zener.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Símbolo]
+	{
+		\includegraphics[width=0.2\linewidth]{_fig/d_zener-modelo_simbolo.png}
+		\label{fig:d_zener-modelo_simbolo}
+	}
+	\subfloat[Modelo]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_zener-modelo_base.png}
+		\label{fig:d_zener-modelo_base}
+	}
+	\caption{Diodo Zener}
+	\label{fig:d_zener-modelo}
+\end{figure}
+
+La rama del lado derecho incluye los elementos necesarios para representar el comportamiento del diodo cuando éste opera como un diodo convencional polarizado directamente. En el tercer modo de operación, ambas ramas se comportan como circuito abiertos.
+
 
 \section{Aplicaciones de los diodos}
-???
+
+En esta sección se describen algunas aplicaciones fundamentales de estos dispositivos.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito recortador]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_app_recortador-a.png}
+		\label{fig:d_app_recortador-a}
+	}
+	\subfloat[Circuito equivalente para $Vs > 0$]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_app_recortador-b.png}
+		\label{fig:d_app_recortador-b}
+	}
+	\subfloat[Circuito equivalente para $Vs < 0$]
+	{
+		\includegraphics[width=0.3\linewidth]{_fig/d_app_recortador-c.png}
+		\label{fig:d_app_recortador-c}
+	}
+	\caption{Aplicaciones de los diodos}
+	\label{fig:d_app_recortador}
+\end{figure}
+
 \subsection{Circuito recortadores}
-???
+
+Un circuito recortador permite eliminar la porción de una onda que está por encima o por debajo de un cierto nivel. 
+
+En la figura \ref{fig:d_app_recortador} se muestra el circuito de un recortador simple.
+
+Se ha supuesto, al dibujar el circuito equivalente, que se cumplen las condiciones que permiten usar el modelo de diodo ideal. Se observa que:
+
+\begin{align*}
+	\text{Si } \text{Vs} > 0, i > 0. \text{ El diodo conducirá y } \text{Vo} = \text{Vs} \\
+	\text{Si } \text{Vs} < 0, i = 0. \text{ El diodo estará abierto y } \text{Vo} = 0
+\end{align*}
+
+En efecto, si $Vs > 0$, el diodo ideal estará polarizado directamente y se comportará como un cortocircuito. Por el contrario, si $Vs < 0$, el diodo ideal se comportará como un circuito abierto y la tensión de salida será cero. En la figura \ref{fig:d_trans_carac} se muestra la característica de transferencia, $Vo/Vs$, para el circuito. La característica cambia de pendiente en $Vs = 0$. En circuitos recortadores, por lo general, ocurre un cambio de pendiente por cada diodo presente en el circuito. La señal de salida, $Vo$, para una señal de entrada sinusoidal, $Vs$, se muestra en la figura \ref{fig:d_trans_respuesta}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Característica de transferencia]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_trans_carac.png}
+		\label{fig:d_trans_carac}
+	}
+	\subfloat[Respuesta a una señal de entrada sinusoidal]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_trans_respuesta.png}
+		\label{fig:d_trans_respuesta}
+	}
+	\caption{Circuito recortador}
+	\label{fig:d_trans}
+\end{figure}
+
+El circuito recorta la porción negativa de la señal de entrada dejando la parte positiva inalterada, recibiendo por esto el nombre de rectificador de media onda. En un circuito con un diodo real, la forma de Vo se aproximará bastante a la mostrada en la figura anterior. El error mayor ocurrirá para valores de Vs cercanos a cero pues allí no se cumplen cabalmente las condiciones necesarias para aplicar este modelo. Si la señal de entrada tiene una magnitud pequeña, comparable a la tensión umbral del diodo ($0.7\text{ volt}$), resultaría ventajoso usar el modelo de diodo ideal y fuente de tensión en serie con $R_F$. Para este caso, la característica de transferencia y la respuesta para una excitación senoidal se muestran en la figura \ref{fig:d_trans0v7}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Característica de transferencia]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_trans0v7_carac.png}
+		\label{fig:d_trans0v7_carac}
+	}
+	\subfloat[Respuesta a una señal de entrada sinusoidal ($V_m \approx 0.7$)]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_trans0v7_respuesta.png}
+		\label{fig:d_trans0v7_respuesta}
+	}
+	\caption{Circuito recortador}
+	\label{fig:d_trans0v7}
+\end{figure}
+
+Si la amplitud de la señal de entrada está siempre por debajo de $0.7\text{ volt}$, la característica de transferencia de la figura 2.21a predice que la señal de salida será cero. Es decir, este circuito tiene una tensión umbral de $0.7\text{ volt}$.
+
 \subsection{Recordador de dos niveles}
-???
+
+El circuito de la figura \ref{fig:d_app-2n} es un recortador de dos niveles. Si la tensión de entrada supera $50\text{ volt}$, el diodo $\text{D}_1$ conduce conectando la fuente $\text{V}_1$ directamente a los terminales de salida. Una situación similar ocurre si la tensión de entrada se hace más negativa que $-30\text{ volt}$. En este caso, la conducción de $\text{D}_2$ conecta la fuente $\text{V}_2$ a los bornes de salida. Para valores de la tensión de entrada comprendidos entre $-30$ y $50\text{ volt}$, ninguno de los diodos conducirá y la tensión de salida será $\text{Vo} = \text{Vs}$.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Esquema]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_app-2n_sch.png}
+		\label{fig:d_app-2n_sch}
+	}
+	\subfloat[Característica de transferencia]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_app-2n_transferencia.png}
+		\label{fig:d_app-2n_transferencia}
+	}
+	\caption{Recordador de dos niveles}
+	\label{fig:d_app-2n}
+\end{figure}
+
+En al figura \ref{fig:d_app-2n_transferencia} se muestra la característica de transferencia obtenida al efectuar el análisis del circuito usando el modelo de diodo ideal.
+
+\textbf{Ejemplo.} Hallar la característica de transferencia en el circuito de la figura \ref{fig:d_ejm6_sch}. Considere diodos ideales.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_ejm6_sch.png}
+	\caption{Circuito de ejemplo}
+	\label{fig:d_ejm6_sch}
+\end{figure}
+
+Suponiendo que la tensión de entrada Vs es muy positiva, podemos asumir que el diodo $D_1$ estará polarizado inversamente y que, por lo tanto, se comportará como un circuito abierto. El circuito equivalente, se muestra en la figura \ref{fig:d_ejm6_sch-a}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito (parcial) con $\text{D}_1$ en estado de corte]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-a.png}
+		\label{fig:d_ejm6_sch-a}
+	}
+	\subfloat[Circuito final para $Vs \gg 0$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-b.png}
+		\label{fig:d_ejm6_sch-b}
+	}
+	\caption{Circuito de ejemplo}
+	\label{fig:d_ejm6_cont1}
+\end{figure}
+
+En el circuito de la figura \ref{fig:d_ejm6_sch-a} se observa que la fuente de corriente polarizará directamente a $D_2$ y, por consiguiente, este diodo conducirá. Esta situación se ilustra en el circuito de la figura \ref{fig:d_ejm6_sch-b} que corresponde al circuito equivalente final para $Vs \gg 0$. En este circuito es posible determinar Vo:
+
+\begin{equation*}
+	\text{Vo} = 5\text{ mA} * 1\text{ K} \parallel 1\text{ K} = 2.5\text{ volt} = \text{Vx}, \quad \text{Vs} \gg 0
+\end{equation*}
+
+Al disminuir $Vs$, el circuito equivalente de la figura \ref{fig:d_ejm6_sch-b} seguirá siendo válido mientras $D_1$ esté polarizado inversamente, esto es, hasta que $Vs$ iguale $2.5\text{ volt}$. Por lo tanto:
+
+\begin{equation*}
+	\text{Vo} = 2.5, \quad \text{Vs} > 2.5
+\end{equation*}
+
+Si se reduce $Vs$ por debajo de $2.5\text{ volt}$, $D_1$ estará polarizado directamente y el circuito puede ser representado como en la figura \ref{fig:d_ejm6_sch-eq-a}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito equivalente (parcial) para $Vs < 2.5\text{ volt}$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-eq-a.png}
+		\label{fig:d_ejm6_sch-eq-a}
+	}
+	\subfloat[equivalente Thevenin desde aa']
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-eq-b.png}
+		\label{fig:d_ejm6_sch-eq-b}
+	}
+	\caption{Circuito de ejemplo}
+	\label{fig:d_ejm6_cont2}
+\end{figure}
+
+En la figura \ref{fig:d_ejm6_sch-eq-b} se muestra el circuito equivalente que resulta después de aplicar el teorema de Thevenin a la izquierda de los puntos identificados con aa' en el circuito de la figura \ref{fig:d_ejm6_sch-eq-a}. La fuente de corriente equivalente $(\text{Vs} + 5)/1\text{K}$ polarizará directamente a $\text{D}_2$ si su corriente neta es positiva. Esto es, si $\text{Vs}+5 > 0$ el circuito equivalente corresponderá al mostrado en la figura 2.26a con $\text{D}_2$ reemplazado por un cortocircuito. En este caso, es fácil comprobar que:
+
+\begin{equation*}
+	\text{Vo} = \frac{\text{Vs} + 5}{3} \quad -5 < \text{Vs} < 2.5
+\end{equation*}
+
+\begin{figure}[h]
+	\centering
+	\subfloat[$-5 < \text{Vs} < 2.5$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-eq-c.png}
+		\label{fig:d_ejm6_sch-eq-c}
+	}
+	\subfloat[$\text{Vs} < -5$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_ejm6_sch-eq-d.png}
+		\label{fig:d_ejm6_sch-eq-d}
+	}
+	\caption{Circuito equivalente}
+	\label{fig:d_ejm6_cont3}
+\end{figure}
+
+\noindent Por el contrario, si $Vs+5 < 0$, $D_2$ estará polarizado inversamente y se comportará como un circuito abierto (figura \ref{fig:d_ejm6_sch-eq-d}). La tensión de salida es ahora:
+
+\begin{equation*}
+	\text{Vo} = \frac{\text{Vs} + 5}{2} \quad \text{Vs} < -5
+\end{equation*}
+
+La característica de transferencia se muestra en la figura 2.27.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_ejm6_transf.png}
+	\caption{Característica Vo/Vs del circuito de la figura \ref{fig:d_ejm6_sch}}
+	\label{fig:d_ejm6_transf}
+\end{figure}
+
+La característica es contínua y muestra dos cambios de pendiente. En las intersecciones, el valor de Vo calculado aproximándose a la intersección desde la izquierda debe coincidir con el valor calculado al aproximarse a la misma intersección desde la derecha. Por ejemplo, la característica de transferencia del circuito anterior cambia de pendiente en un punto que tiene por abcisa $Vs = 2.5\text{ volt}$. La expresión de Vo inmediatamente a la derecha del punto de intersección ($Vs > 2.5$) es $Vo = 2.5\text{ volt}$. En cambio, la expresión de Vo a la izquierda del punto de intersección ($Vs < 2.5\text{ volt}$) es $Vo = (5 + Vs)/3$. Esta última expresión también produce $Vo = 2.5\text{ volt}$ al ser evaluada en $Vs = 2.5\text{ volt}$.
+
 \subsection{Circuitos recortadores con amplificadores operacionales}
-???
+
+Si la señal de entrada, Vs, tiene una amplitud que, frecuentemente, está por debajo de la tensión umbral de los diodos ($0.7\text{ volt}$), los circuitos anteriores no operarán satisfactoriamente. Empleando amplificadores operacionales es posible conseguir características de transferencias que se asemejan a las que se obtendría si se emplearan diodos ideales.
+
+\subsubsection{Recortador con amplificador operacional}
+Un circuito simple que permite mostrar un procedimiento de análisis para circuitos que incluyen diodos y amplificadores operacionales, se muestra en la figura \ref{fig:d_recor-opamp_sch}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp_sch.png}
+		\label{fig:d_recor-opamp_sch}
+	}
+	\subfloat[Equivalente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp_eq.png}
+		\label{fig:d_recor-opamp_eq}
+	}
+	\caption{Recortador con amplificador operacional}
+	\label{fig:d_recor-opamp}
+\end{figure}
+
+En el circuito equivalente de la figura \ref{fig:d_recor-opamp_eq} se usa un modelo de amplificador operacional con ganancia finita y un modelo para el diodo con diodo ideal y fuente en serie. Si la tensión de entrada $Vs$ es positiva, la tensión de salida $Vo$ será también positiva. En estas condiciones circulará una corriente $I$ proveniente de la fuente controlada del modelo del amplificador operacional, que tendrá la dirección indicada en la figura \ref{fig:d_recor-opamp_eq} y polarizará en forma directa al diodo. El circuito equivalente correspondiente se muestra en la figura \ref{fig:d_recor-opamp_resul-a}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[$D$ conduce]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp_resul-a.png}
+		\label{fig:d_recor-opamp_resul-a}
+	}
+	\subfloat[$D$ no conduce]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp_resul-b.png}
+		\label{fig:d_recor-opamp_resul-b}
+	}
+	\caption{Circuito equivalente}
+	\label{fig:d_recor-opamp_resul}
+\end{figure}
+
+En el circuito de la figura \ref{fig:d_recor-opamp_resul-a} se verifica:
+
+\begin{equation}
+	Av * (Vs - Vo) = V_F + Vo
+\end{equation}
+
+\begin{equation}
+	Vo = \frac{Av * Vs}{1 + Av} - \frac{V_F}{Av}
+\end{equation}
+
+con $Av \gg 1$ esta expresión se aproxima a:
+
+\begin{equation}
+	Vo = Vs - \frac{V_F}{Av}
+\end{equation}
+
+Se observa que D conducirá si $Vs > V/Av$.
+
+El circuito equivalente para $Vs < V/Av$ se muestra en la figura \ref{fig:d_recor-opamp_resul-b}. Para este rango de valores de $Vs$, en el circuito no puede existir corriente la tensión a través de la fuente controlada de tensión, propia del modelo del amplificador operacional, polariza inversamente al diodo y, en estas condiciones, éste se comporta como un circuito abierto.
+
+Al desaparecer la conexión eléctrica entre la salida del amplificador operacional y su entrada inversora, este dispositivo operará en lazo abierto. Al no existir realimentación negativa, el amplificador operacional ya no puede ajustar la tensión en su terminal de salida al nivel necesario para que se cumpla $V^+ = V^-$. La característica de transferencia del circuito se muestra en la figura 2.30.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_recor-opamp_trans.png}
+	\caption{Característica de transferencia}
+	\label{fig:d_recor-opamp_trans}
+\end{figure}
+
+\noindent La característica de transferencia tiene una forma similar a la característica del circuito simple, mostrada en la figura 2.21. Sin embargo, la tensión umbral ($0.7/Av\text{ volt}$) es sustancialmente menor que la del circuito de la figura 2.19 ($0.7\text{ volt}$). Esto es, con amplificadores operacionales corrientes, el circuito de la figura 2.28 es capaz de rectificar señales de magnitudes inferiores a $1\text{ mV}$.
+
+\noindent El principal inconveniente del circuito de la figura 2.28 es que el amplificador operacional queda en lazo abierto cuando la señal de entrada es menor que $V_F/Av$. En un circuito real, la tensión en el terminal de salida del amplificador operacional, se aproxima a la tensión de la fuente negativa de polarización (saturación negativa). La velocidad de respuesta del amplificador operacional se reduce apreciablemente. Además, la tensión diferencial entre las entradas se hace igual a Vs lo cual podría resultar excesivo para el amplificador operacional.
+
+\subsubsection{Circuito rectificador de media onda de precisión}
+
+El circuito rectificador de la figura 2.31 opera siempre con realimentación negativa.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_recor-opamp-mop_sch.png}
+	\caption{Circuito rectificador de media onda de precisión}
+	\label{fig:d_recor-opamp-mop_sch}
+\end{figure}
+
+En este circuito, la corriente I es positiva para tensiones positivas de entrada y circula en la dirección mostrada desde Vs, a través de $R_1$, $R_2$ y $D_2$, hacia la salida del amplificador operacional. El diodo $D_1$ está abierto. Ignorando caídas del tipo $V_F/Av$, la tensión de salida es:
+
+\begin{equation}
+	Vx = -\frac{R_2}{R_1} * Vs \quad Vs > 0
+\end{equation}
+
+Para tensiones negativas de entrada, la corriente I circula en dirección opuesta a la mostrada, desde la salida del amplificador operacional, a través de $\text{D}_1$ y $\text{R}_1$ hacia Vs. $\text{D}_2$ está abierto y no hay corriente en $\text{R}_2$. Ahora, la tensión de salida es:
+
+\begin{equation}
+	Vx = 0 \quad Vs < 0
+\end{equation}
+
+La característica ideal de transferencia se muestra en la figura \ref{fig:d_recor-opamp-mop_trans}. El circuito se comporta como un rectificador de media onda ideal con una tensión umbral muy pequeña que frecuentemente puede ser ignorada.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_recor-opamp-mop_trans.png}
+	\caption{Característica de transferencia}
+	\label{fig:d_recor-opamp-mop_trans}
+\end{figure}
+
+En el circuito anterior, siempre existe un camino entre la salida y la entrada inversora del amplificador operacional. Esto es, en este circuito siempre existe realimentación negativa y, en todo instante, $V^+ = V^- = 0$.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_recor-opamp-oc_sch.png}
+	\caption{Circuito rectificador de onda completa de precisión}
+	\label{fig:d_recor-opamp-oc_sch}
+\end{figure}
+
+\subsubsection{Rectificador de onda completa de precisión}
+
+La configuración mostrada en la figura \ref{fig:d_recor-opamp-oc_sch} incluye un circuito sumador, además del rectificador ideal de media onda recién estudiado.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Característica de transferencia del rectificador]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc_trans.png}
+		\label{fig:d_recor-opamp-oc_trans}
+	}
+	\subfloat[Respuesta a una señal senoidal]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc_resul.png}
+		\label{fig:d_recor-opamp-oc_resul}
+	}
+	\caption{Rectificador de onda completa de precisión}
+	\label{fig:d_recor-opamp-oc}
+\end{figure}
+
+La característica de transferencia de este circuito se muestra en la figura \ref{fig:d_recor-opamp-oc} así también como la señal de salida para una señal de entrada sinusoidal. El circuito produce una señal de salida positiva, tanto para señales de entrada positivas como negativas.
+
+\textbf{Ejemplo.} Comprobar que en el circuito de la figura \ref{fig:d_recor-opamp-oc-zener}, la tensión de salida es:
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito recortador con amplificador operacional y diodo Zener]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc-zener_sch.png}
+		\label{fig:d_recor-opamp-oc-zener_sch}
+	}
+	\subfloat[Circuito equivalente para $Vs > Vz$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc-zener_eq.png}
+		\label{fig:d_recor-opamp-oc-zener_eq}
+	}
+	\caption{Recortador con zener}
+	\label{fig:d_recor-opamp-oc-zener}
+\end{figure}
+
+\begin{equation}
+	Vo = -\frac{V_z + Vs}{2} \quad Vs > V_z
+\end{equation}
+
+\begin{equation}
+	Vo = -Vs \quad -V_F < Vs < V_Z
+\end{equation}
+
+\begin{equation}
+	Vo = -\frac{V_F + Vs}{2} \quad Vs < -V_F
+\end{equation}
+
+\begin{figure}[h]
+	\centering
+	\subfloat[$-V_F < Vs < V_Z$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc-zener_eq-a.png}
+		\label{fig:d_recor-opamp-oc-zener_eq-a}
+	}
+	\subfloat[$Vs < -V_F$]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_recor-opamp-oc-zener_eq-b.png}
+		\label{fig:d_recor-opamp-oc-zener_eq-b}
+	}
+	\caption{Circuitos equivalentes}
+	\label{fig:d_recor-opamp-oc-zener_eq2}
+\end{figure}
+
 \section{Fuentes de poder}
-???
+
+Una de las principales aplicaciones de los diodos es en circuitos rectificadores de potencia. Estos circuitos son ampliamente utilizados en procesos de conversión ac/dc con niveles de potencia que van desde unos pocos mW a centenas de KW en aplicaciones tan diversas como la polarización de circuitos electrónicos, la excitación de motores, procesos electroquímicos, etc.
+
 \subsection{Circuito rectificador de media onda}
-???
+
+El circuito rectificador de potencia más simple es el rectificador de media onda mostrado en la figura \ref{fig:d_rect-mo_sch}.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito rectificador de media onda]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-mo_sch.png}
+		\label{fig:d_rect-mo_sch}
+	}
+	\subfloat[Circuito equivalente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-mo_eq.png}
+		\label{fig:d_rect-mo_eq}
+	}
+	\caption{Rectificador de media onda}
+	\label{fig:d_rect-mo}
+\end{figure}
+
+\noindent En el circuito equivalente de la figura \ref{fig:d_rect-mo_eq}, se usa un modelo del diodo en el que se desprecia la corriente inversa en el diodo. La resistencia $R$ incluye las resistencia del modelo del diodo y de la fuente de tensión sinusoidal.
+
+
+
+\noindent El diodo ideal estará polarizado directamente si la tensión de la fuente es mayor que la tensión umbral, $\text{V}_F$. En caso contrario, la corriente en el circuito será aproximadamente cero. La corriente puede expresarse mediante las ecuaciones:
+
+\begin{equation}
+	i = 0 \quad 0 < wt < \alpha 
+\end{equation}
+
+\begin{equation}
+	i = \frac{{Vm sin(wt)} - V_F}{R + R_L} \quad \alpha < wt < \beta
+\end{equation}
+
+\begin{equation}
+	i = 0 \quad \beta < wt < 2\pi
+\end{equation}
+
+en estas relaciones se usa: $\alpha = \arcsin(V_F/Vm)$, $\beta = \pi - \alpha$
+
+La forma de onda de la corriente $i$ se muestra en la figura 2.38.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_rect-mo_graph.png}
+	\caption{Corriente en el circuito}
+	\label{fig:d_rect-mo_graph}
+\end{figure}
+
+Generalmente $\text{Vm} \gg \text{V}_F$ y, aproximadamente. En estas condiciones:
+
+\begin{equation}
+	i = Ip sin(wt) \quad Ip = \frac{Vm}{R + R_L} \quad 0 < wt < \pi
+\end{equation}
+
+\begin{equation}
+	i = 0 \quad \pi < wt < 2\pi
+\end{equation}
+
 \subsubsection{Corriente media}
-???
+
+El valor medio de i es:
+
+\begin{equation}
+	I_{DC} = \frac{1}{2\pi} \int_0^{2\pi} i\ dwt = \frac{1}{2\pi} \int_0^{\pi} Ip sin(wt) \,dwt = \frac{Ip}{\pi}
+\end{equation}
+
 \subsubsection{Corriente eficaz y potencia disipada}
-???
-\subsubsection{Regulación}
-???
+
+La potencia disipada en $R_L$ es $I_{RMS}^2 * R_L$ donde $I_{RMS}$ es el valor eficaz de $i$, dado por:
+
+\begin{equation}
+	I_{RMS} = \sqrt{\frac{1}{2\pi} \int_0^{2\pi} i^2 \,dwt} = \sqrt{\frac{1}{2\pi} \int_0^{\pi} (Ip sin(wt))^2 \,dwt} = \frac{Ip}{2}
+\end{equation}
+
+\subsubsection{Factor de rizado}
+	
+La calidad del proceso de rectificación se mide mediante el factor de rizado, $F_R$, definido por:
+
+\begin{equation}
+	F_R = \frac{I_{RMS}'}{I_{DC}}
+\end{equation}
+
+acá: $I_{DC} = \text{valor medio de i}$,
+
+$I_{RMS}' = \text{valor eficaz de las componentes alternas de i}$, esto es, $I_{RMS}'$ es el valor eficaz de  $i' = i - I_{DC}$:
+
+\begin{equation*}
+	I_{RMS}' = \sqrt{\frac{1}{2\pi} \int_0^{2\pi} (i - \text{I}_{\text{DC}})^2\ \,dwt} = \sqrt{\frac{1}{2\pi} \int_0^{2\pi} (i^2 - 2i * I_{DC} + I_{DC}^2) \,dwt} 
+\end{equation*}
+
+\begin{equation}
+	I_{RMS}' = \sqrt{I_{RMS}^2 - 2I_{DC}^2 + I_{DC}^2} = \sqrt{I_{RMS}^2 - I_{DC}^2}
+\end{equation}
+	
+
+Usando esta relación, el factor de rizado se puede expresar:
+
+\begin{equation}
+	F_R = \sqrt{\frac{I_{RMS}^2}{I_{DC}^2} - 1}
+\end{equation}
+
+En un proceso de rectificación ideal, $F_R = 0$. Para el rectificador de media onda, $I_{RMS} = Ip/2$ e $I_{DC} = Ip/\pi$. Reemplazando estos valores se obtiene $F_R = 1.21$. Esto significa que el rectificador de media onda produce una corriente con un mayor contenido alterno que continuo.
+
+\subsubsection{Regulación, r}
+
+La regulación es una medida de la capacidad de una fuente de poder para mantener su tensión de salida contínua $Vo$ al entregar una corriente a la carga. Su expresión es:
+
+\begin{equation}
+	V_o = \frac{V_o\text{(sin carga)} - V_o\text{(con carga)}}{V_o\text{(sin carga)}}
+\end{equation}
+
+las tensiones contínuas de salida con carga y sin carga ($I_{DC} = 0$) pueden ser encontradas a partir de la expresión de $I_{DC}$:
+
+\begin{equation}
+	I_{DC} = \frac{Ip}{\pi} = \frac{V_m}{\pi(R_L + R)}
+\end{equation}
+
+\begin{equation}
+	V_o = I_{DC} * R_L = \frac{V_m}{\pi} - I_{DC} * R
+\end{equation}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_rect-mo_curva-reg.png}
+	\caption{Curva de regulación}
+	\label{fig:d_rect-mo_curva-reg}
+\end{figure}
+
+Así, $V_o\text{(sin carga)} = \frac{V_m}{\pi}$; $V_o\text{(con carga)} = \frac{V_m}{\pi} - I_{DC} * R$.
+
+Al reemplazar estas relaciones en la expresión de r se obtiene:
+
+\begin{equation}
+	r = \frac{I_{DC} * R}{V_m * \pi} = \frac{R}{R + R_L}
+\end{equation}
+
+El valor ideal de $r$ es $r = 0$ y se obtiene si la resistencia del diodo y la resistencia de la fuente alterna de tensión son nulas. En la práctica, para obtener una buen regulación es conveniente que $R_L \gg R$.
+
 \subsubsection{Máxima tensión inversa $VIP$}
-???
+
+En el rectificador de media onda, la máxima tensión inversa en el diodo ocurre en el pico del semiciclo negativo. Esto es:
+
+\begin{equation}
+	\text{VIP} = V_m
+\end{equation}
+
 \subsection{Rectificador de onda completa}
-???
-\subsubsection{Corriente media $IDC$}
-???
-\subsubsection{Valor eficaz de la corriente $IRMS$}
-???
-\subsubsection{Factor de rizado $FR$}
-???
-\subsubsection{Regulación $r$}
-???
+
+Empleando el circuito de la figura \ref{fig:d_rect-oc_sch} es posible obtener un factor de rizado menor que en el circuito rectificador de media onda. El circuito, llamado rectificador de onda completa, usa un transformador que tiene un secundario con punto medio y dos diodos. En el semiciclo positivo de la tensión en el secundario, conduce $D_1$ y en el semiciclo negativo lo hace $D_2$.
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-oc_sch.png}
+		\label{fig:d_rect-oc_sch}
+	}
+	\subfloat[Corriente en la carga]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-oc_graph.png}
+		\label{fig:d_rect-oc_graph}
+	}
+	\caption{Rectificador de onda completa}
+	\label{fig:d_rect-oc}
+\end{figure}
+
+La forma de onda de la corriente se muestra en la figura \ref{fig:d_rect-oc_graph}. En el circuito se cumple:
+
+\begin{equation}
+	v = V_m sin(wt);
+\end{equation}
+
+\begin{equation}
+	i = I_p sin(wt); \quad I_p = \frac{V_m}{R + R_L}
+\end{equation}
+
+En esta última expresión, $R$ es la suma de la resistencia de un diodo con la resistencia de la mitad del secundario a la cual el diodo está conectado. Se supone que la resistencia de ambas ramas es la misma.
+
+Usando un procedimiento similar al usado en el rectificador de onda completa puede hallarse:
+
+\subsubsection{Corriente media, $IDC$}
+\begin{equation}
+	I_{DC} = \frac{2 * I_p}{\pi}
+\end{equation}
+
+\subsubsection{Valor eficaz de la corriente, $IRMS$}
+\begin{equation}
+	I_{RMS} = \frac{Ip}{\sqrt{2}}
+\end{equation}
+
+\subsubsection{Factor de rizado, $FR$}
+\begin{equation}
+	F_R = 0.48
+\end{equation}
+
+\subsubsection{Regulación, $r$}
+\begin{equation}
+	r = \frac{R}{R + R_L}
+\end{equation}
+
 \subsubsection{Máxima tensión inversa}
-???
+
+En el rectificador de onda completa la máxima tensión inversa es:
+
+\begin{equation}
+	\text{VIP} = 2 V_m
+\end{equation}
+
+Este circuito, con una cantidad mayor de elementos que el rectificador de media onda, presenta un factor de rizado bastante menor. Sin embargo, tiene el inconveniente de que el uso del secundario del transformador es muy ineficiente. Cada devanado secundario conduce corriente durante medio ciclo.
+
 \subsection{Puente rectificador}
-???
+	
+\begin{figure}[h]
+	\centering
+	\subfloat[Circuito rectificador de puente]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-4d-bipolar_sch.png}
+		\label{fig:d_rect-4d-bipolar_sch}
+	}
+	\subfloat[Corriente en la carga]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-4d_graph.png}
+		\label{fig:d_rect-4d_graph}
+	}
+	\caption{Rectificador de onda completa}
+	\label{fig:d_rect-4d}
+\end{figure}
+
+El circuito rectificador de puente, mostrado en la figura \ref{fig:d_rect-4d-bipolar_sch}, es ampliamente usado en procesos de rectificación de onda completa pues, a pesar de incluir dos diodos adicionales, requiere un transformador más simple y hace de éste un uso más eficiente que el rectificador de onda completa. La forma de onda de la corriente se muestra en la figura \ref{fig:d_rect-4d_graph}.
+
+En el semiciclo positivo de $v$, la conducción ocurre a través de $D_1$, $R_L$ y $D_3$ (ver figura \ref{fig:d_rect-4d_ciclo-pos}). En cambio, en el semiciclo negativo la corriente circula por $D_4$, $R_L$ y $D_2$ (ver figura \ref{fig:d_rect-4d_ciclo-neg}).
+
+\begin{figure}[h]
+	\centering
+	\subfloat[Semiciclo positivo]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-4d_ciclo-pos.png}
+		\label{fig:d_rect-4d_ciclo-pos}
+	}
+	\subfloat[Semiciclo negativo]
+	{
+		\includegraphics[width=0.4\linewidth]{_fig/d_rect-4d_ciclo-neg.png}
+		\label{fig:d_rect-4d_ciclo-neg}
+	}
+	\caption{Circulación de corriente}
+	\label{fig:d_rect-4d_ciclo}
+\end{figure}
+
+La corriente i está dada por:
+
+\begin{equation*}
+	i = I_p sin(wt); \quad I_p = \frac{V_m}{R + R_L}
+\end{equation*}
+
+En esta ecuación R representa la suma de las resistencias del transformador y de los dos diodos que conducen en cada semiciclo.
+
 \subsubsection{Corriente media $IDC$}
-???
+
+\begin{equation}
+	\text{I}_{\text{DC}} = \frac{2 * \text{Ip}}{\pi} \tag{2.45}
+\end{equation}
+
 \subsubsection{Valor eficaz de la corriente $IRMS$}
-???
+\begin{equation}
+	\text{I}_{\text{RMS}} = \frac{\text{Ip}}{\sqrt{2}} \tag{2.46}
+\end{equation}
+
 \subsubsection{Factor de rizado $FR$}
-???
+\begin{equation}
+	\text{FR} = 0.48 \tag{2.47}
+\end{equation}
+
 \subsubsection{Regulación $r$}
-???
+\begin{equation}
+	r = \frac{\text{R}}{\text{R} + \text{R}_L} \tag{2.48}
+\end{equation}
+
 \subsubsection{Máxima tensión inversa $VIP$}
-???
+
+En este circuito:
+
+\begin{equation}
+	\text{VIP} = V_m
+\end{equation}
+
+El circuito de la figura \ref{fig:d_rect-oc-bipolar_sch} permite obtener una tensión rectificada positiva y otra negativa, empleando para ello un rectificador de puente y un transformador con un secundario con punto medio.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{_fig/d_rect-oc-bipolar_sch.png}
+	\caption{Circuito rectificador con tensión bipolar de salida}
+	\label{fig:d_rect-oc-bipolar_sch}
+\end{figure}
+
 \section{Reducción del factor de rizado}
 ???
 \subsection{Filtro capacitivo}
